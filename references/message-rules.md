@@ -78,8 +78,9 @@ Read `body-and-metadata.md` when a body or trailers are needed.
 ## ASD-STE100 Pass
 
 After the technical content is correct, apply the separately installed
-`$asd-ste100` skill. This commit-message skill does not duplicate ASD-STE100
-grammar or vocabulary rules.
+`$asd-ste100` skill in Agent/Strict mode. Use STE Compliance mode only when the
+user explicitly requests formal ASD-STE100 compliance. This commit-message skill
+does not duplicate ASD-STE100 grammar or vocabulary rules.
 
 During that pass:
 

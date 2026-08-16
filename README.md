@@ -47,6 +47,25 @@ git clone https://github.com/PabloMoralesEscandon/commit-skill \
   ~/.claude/skills/commit-message
 ```
 
+Claude Code adds commit and pull-request attribution by default. To keep Claude
+out of commit authorship and all generated-by attribution, merge this setting
+into `~/.claude/settings.json`. Do not replace unrelated existing settings:
+
+```json
+{
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  }
+}
+```
+
+This user-level setting applies to every Claude Code project. An empty `commit`
+removes the Claude co-author trailer, an empty `pr` removes pull-request
+attribution, and `sessionUrl: false` prevents a Claude session trailer. See the
+[Claude Code attribution settings](https://code.claude.com/docs/en/configuration#attribution-settings).
+
 ### Codex
 
 ```bash
@@ -78,3 +97,7 @@ The commit-message guidance is based principally on:
 
 - Tim Pope, [A Note About Git Commit Messages](https://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html)
 - Chris Beams, [How to Write a Git Commit Message](https://cbea.ms/git-commit/)
+
+## License
+
+MIT — see [LICENSE](LICENSE).

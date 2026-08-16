@@ -54,6 +54,20 @@ requests it or the repository requires it, and only with the user's configured o
 explicitly confirmed identity. Never sign off on behalf of the agent or invent a
 signatory.
 
+## Create the Commit
+
+For a subject-only message, `git commit -m` is sufficient. For a multiline
+message or a message with trailers, write the exact message to a temporary file
+and run:
+
+```bash
+git commit -F <message-file>
+```
+
+Do not interpolate a multiline message into a shell command. Do not use repeated
+`-m` arguments to reconstruct paragraphs or trailers. Preserve the reviewed
+message exactly, including its blank lines and wrapping.
+
 ## Existing Commits
 
 When amending or rewriting an existing commit:
