@@ -1,0 +1,4 @@
+interface:
+  display_name: "Commit Message"
+  short_description: "Write clear, useful Git commit messages"
+  default_prompt: "Use $commit-message to draft a commit message for my staged changes."
