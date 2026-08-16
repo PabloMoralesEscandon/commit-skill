@@ -40,8 +40,8 @@ Correct:
 ```text
 Reject expired session tokens
 
-The API previously accepted a token until the cache refreshed. Check the token
-expiry before the cache lookup so revoked access cannot continue.
+The API previously accepted a token until the cache refreshed. Check the
+token expiry before the cache lookup so revoked access cannot continue.
 ```
 
 Incorrect:

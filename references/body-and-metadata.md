@@ -48,8 +48,8 @@ Example with generic issue metadata:
 ```text
 Reject expired session tokens
 
-Check token expiry before the cache lookup. This prevents cached sessions from
-extending access beyond the token lifetime.
+Check token expiry before the cache lookup. This prevents cached
+sessions from extending access beyond the token lifetime.
 
 Refs: AUTH-241
 ```
