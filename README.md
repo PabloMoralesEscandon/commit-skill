@@ -35,6 +35,12 @@ agent reads only what it needs:
 - [Authorship](references/authorship.md) protects the user's identity and keeps
   every agent out of commit attribution.
 
+[`agents/openai.yaml`](agents/openai.yaml) contains Codex-facing interface
+metadata: the display name, short description, and suggested default prompt
+shown in skill-selection interfaces. It does not contain the skill's behavioral
+instructions, and Claude Code does not use it; both agents get the actual
+workflow from `SKILL.md`.
+
 ## Installation
 
 Install both this skill and the separate ASD-STE100 skill. If ASD-STE100 is

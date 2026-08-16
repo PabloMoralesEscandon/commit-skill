@@ -8,9 +8,11 @@ diff, an issue, or an existing commit.
 Check sources in this order:
 
 1. The user's explicit instructions.
-2. Repository instructions such as `AGENTS.md`, `CONTRIBUTING.md`, or a commit
-   guide.
-3. Commit-message checks in hooks, linters, or continuous integration.
+2. Repository instructions such as `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`,
+   or a commit guide.
+3. Machine-enforced rules in hooks, continuous integration,
+   `commitlint.config.*`, `.commitlintrc*`, `package.json`, and Git commit
+   templates.
 4. Recent history for stable patterns.
 5. The generic rules in `message-rules.md`.
 
@@ -26,8 +28,15 @@ git status --short
 git diff --cached --stat
 git diff --cached
 git log -12 --format='%s'
-rg -n "commit|changeset|conventional" AGENTS.md CONTRIBUTING* docs .github 2>/dev/null
+rg -n "commit|changeset|conventional" \
+  AGENTS.md CLAUDE.md CONTRIBUTING* docs .github package.json \
+  commitlint.config.* .commitlintrc* .gitmessage 2>/dev/null
+git config --get commit.template
 ```
+
+If `git config --get commit.template` returns a path, read that file. The path
+can identify a repository-specific template or a template from the user's Git
+configuration.
 
 Adapt the commands to the repository. Do not expose secrets or load unrelated
 large files.
